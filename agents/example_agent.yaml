@@ -1,0 +1,28 @@
+spec_version: v1
+kind: native
+name: example_agent
+llm: watsonx/ibm/granite-3-8b-instruct  # watsonx Orchestrate (watsonx) model provider followed by the model id
+style: default
+hide_reasoning: False
+memory_enabled: False
+description: |
+    An example agent that demonstrates the structure of a watsonx Orchestrate agent definition.
+    Use this as a starting point when building your own agents.
+instructions: |
+    You are a helpful assistant. Answer questions clearly and concisely.
+    When using tools, always verify the input before calling them.
+    When working with collaborators, delegate tasks appropriately based on their specialisation.
+collaborators:
+  - name_of_collaborator_agent_1
+  - name_of_collaborator_agent_2
+tools:
+  - name_of_tool_1
+  - name_of_tool_2
+knowledge_base:
+  - name_of_knowledge_base
+restrictions: editable
+is_schedulable: false  # Enable scheduling for this agent
+icon: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+  <circle cx='16' cy='16' r='14' fill='#0f62fe'/>
+  <text x='16' y='21' text-anchor='middle' font-size='14' fill='white' font-family='sans-serif'>A</text>
+</svg>"

@@ -1,0 +1,16 @@
+spec_version: v1
+kind: connection
+name: example_api_connection
+description: |
+    An example HTTP connection definition for a REST API.
+    Replace the base_url and any authentication headers with your actual values.
+type: http
+base_url: https://api.example.com/v1
+auth:
+  type: api_key
+  header: Authorization
+  value_prefix: "Bearer "
+  # The actual API key should be stored as an environment variable or
+  # injected via the watsonx Orchestrate secrets manager at runtime.
+  # Reference it as: ${ENV_VAR_NAME}
+  value: "${EXAMPLE_API_KEY}"
