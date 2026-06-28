@@ -140,6 +140,66 @@ questions from the ingested content.
 
 ---
 
+## Remote MCP Toolkits
+
+Remote MCP integration connects watsonx Orchestrate to tools hosted on external servers — cloud services, third-party APIs, or any infrastructure outside your local environment. Toolkits are managed via the ADK CLI.
+
+### Add a remote MCP toolkit
+
+```bash
+orchestrate toolkits add --kind mcp --name <name> --description "<description>" \
+  --url <server-url> --transport <sse|streamable_http> --tools <tool-name>
+```
+
+**Example — CoinGecko via SSE:**
+
+```bash
+orchestrate toolkits add --kind mcp --name coingecko --description "coingecko toolkit" \
+  --url "https://mcp.api.coingecko.com/sse" --transport "sse" \
+  --tools "get_range_coins_market_chart"
+```
+
+### Import from a YAML file
+
+Useful for CI/CD pipelines and repeatable deployments:
+
+```yaml
+# toolkit_name.yaml
+spec_version: v1
+kind: mcp
+name: toolkit_name
+transport: streamable_http   # streamable_http | sse
+server_url: http://my-mcp-server/mcp
+tools:
+  - *
+connections:
+  - my_connection
+```
+
+```bash
+orchestrate toolkits import -f toolkit_name.yaml -a my_connection
+```
+
+### Supported protocols & auth
+
+| Protocol | Notes |
+|---|---|
+| `sse` | Server-Sent Events; 30-second handshake timeout |
+| `streamable_http` | Streamable HTTP; same 30-second timeout |
+
+Supported authentication: OAuth2, API Key, Bearer Token, Basic Auth, Key-Value.
+When using an API key with a custom header name, use the Key-Value method.
+
+### When to use remote MCP
+
+- Tools must run on external infrastructure or cloud services
+- You need centralised tool management across multiple Orchestrate instances
+- Tools require specialised infrastructure not available inside Orchestrate
+
+> **Trade-off:** remote MCP adds ~50–200 ms of network latency per tool call compared to local Python tools or local MCP toolkits.
+
+---
+
 ## Prompts
 
 The [`prompts/`](prompts/) folder contains ready-to-use prompt templates for
